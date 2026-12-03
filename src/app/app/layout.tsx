@@ -12,8 +12,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
   const [{ count }, { data: profile }] = await Promise.all([
-    supabase.from("notifications").select("id", { count: "exact", head: true }).eq("read", false),
-    supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle(),
+    supabase.from("pp_notifications").select("id", { count: "exact", head: true }).eq("read", false),
+    supabase.from("pp_profiles").select("full_name").eq("id", user.id).maybeSingle(),
   ]);
   const name = profile?.full_name || (user.user_metadata?.full_name as string) || "";
   return (

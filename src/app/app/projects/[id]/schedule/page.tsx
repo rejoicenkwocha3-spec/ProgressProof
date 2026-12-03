@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Schedule" };
 export default async function Schedule({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const supabase = await createClient();
-  const { data } = await supabase.from("activities").select("*").eq("project_id", id).order("planned_start").order("name");
+  const { data } = await supabase.from("pp_activities").select("*").eq("project_id", id).order("planned_start").order("name");
   const acts = (data ?? []) as Activity[];
   const today = new Date().toISOString().slice(0, 10);
   const add = addActivity.bind(null, id);

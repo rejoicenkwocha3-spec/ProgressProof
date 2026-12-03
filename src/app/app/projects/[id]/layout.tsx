@@ -9,7 +9,7 @@ export default async function ProjectLayout({ children, params }: { children: Re
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const supabase = await createClient();
-  const { data: project } = await supabase.from("projects").select("id,name,location,project_type").eq("id", id).maybeSingle();
+  const { data: project } = await supabase.from("pp_projects").select("id,name,location,project_type").eq("id", id).maybeSingle();
   if (!project) notFound();
   return (
     <div className="space-y-6">

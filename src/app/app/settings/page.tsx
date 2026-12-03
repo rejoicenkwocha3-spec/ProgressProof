@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Settings" };
 export default async function Settings() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  const { data: profile } = await supabase.from("profiles").select("full_name,company").eq("id", user!.id).maybeSingle();
+  const { data: profile } = await supabase.from("pp_profiles").select("full_name,company").eq("id", user!.id).maybeSingle();
   return (
     <div className="max-w-[640px] space-y-6">
       <h1 className="h-lg">Settings</h1>

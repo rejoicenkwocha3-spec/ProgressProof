@@ -9,9 +9,9 @@ const BADGE: Record<string, string> = { uploaded: "bg-mist", analyzed: "bg-accen
 export default async function Captures({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const supabase = await createClient();
-  const { data: caps } = await supabase.from("captures").select("id,zone,captured_on,note,file_name,status,storage_path,created_at").eq("project_id", id).order("created_at", { ascending: false }).limit(60);
-  const { data: analyses } = await supabase.from("analyses").select("capture_id,summary,created_at").eq("project_id", id).order("created_at", { ascending: false });
-  const signed = caps?.length ? await supabase.storage.from("captures").createSignedUrls(caps.map((c) => c.storage_path), 3600) : { data: [] as { path: string | null; signedUrl: string }[] };
+  const { data: caps } = await supabase.from("pp_captures").select("id,zone,captured_on,note,file_name,status,storage_path,created_at").eq("project_id", id).order("created_at", { ascending: false }).limit(60);
+  const { data: analyses } = await supabase.from("pp_analyses").select("capture_id,summary,created_at").eq("project_id", id).order("created_at", { ascending: false });
+  const signed = caps?.length ? await supabase.storage.from("pp_captures").createSignedUrls(caps.map((c) => c.storage_path), 3600) : { data: [] as { path: string | null; signedUrl: string }[] };
   const url = new Map((signed.data ?? []).map((s) => [s.path, s.signedUrl]));
   const latest = new Map<string, string>();
   (analyses ?? []).forEach((a) => { if (!latest.has(a.capture_id)) latest.set(a.capture_id, a.summary ?? ""); });

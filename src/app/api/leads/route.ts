@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   const { website: _hp, ...lead } = parsed.data;
   if (!supabaseConfigured()) return NextResponse.json({ error: "Backend is not configured." }, { status: 503 });
   const supabase = await createClient();
-  const { error } = await supabase.from("leads").insert(lead);
+  const { error } = await supabase.from("pp_leads").insert(lead);
   if (error) {
     console.error("lead insert failed", error.message);
     return NextResponse.json({ error: "We couldn't save your request right now. Please try again shortly." }, { status: 502 });

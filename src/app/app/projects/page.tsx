@@ -9,9 +9,9 @@ export const metadata: Metadata = { title: "Projects" };
 
 export default async function Projects() {
   const supabase = await createClient();
-  const { data: projects, error } = await supabase.from("projects").select("id,name,location,project_type,planned_start,planned_end").order("created_at", { ascending: false });
+  const { data: projects, error } = await supabase.from("pp_projects").select("id,name,location,project_type,planned_start,planned_end").order("created_at", { ascending: false });
   if (schemaMissing(error)) return <><h1 className="h-lg mb-6">Projects</h1><SchemaBanner /></>;
-  const { data: acts } = await supabase.from("activities").select("*");
+  const { data: acts } = await supabase.from("pp_activities").select("*");
   const grouped = new Map<string, Activity[]>();
   (acts ?? []).forEach((a) => grouped.set(a.project_id, [...(grouped.get(a.project_id) ?? []), a as Activity]));
   return (

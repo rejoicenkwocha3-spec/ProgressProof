@@ -8,12 +8,12 @@ import { Bar, Card, SchemaBanner, Stat } from "@/components/app/ui";
 export default async function Dashboard() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  const { data: projects, error } = await supabase.from("projects").select("id,name,location,project_type,planned_end").order("created_at", { ascending: false });
+  const { data: projects, error } = await supabase.from("pp_projects").select("id,name,location,project_type,planned_end").order("created_at", { ascending: false });
   if (schemaMissing(error)) return <><h1 className="h-lg mb-6">Dashboard</h1><SchemaBanner /></>;
   const [{ data: acts }, { count: openDev }, { data: notes }, usage] = await Promise.all([
-    supabase.from("activities").select("*"),
-    supabase.from("deviations").select("id", { count: "exact", head: true }).eq("status", "open"),
-    supabase.from("notifications").select("id,title,body,href,read,created_at").order("created_at", { ascending: false }).limit(5),
+    supabase.from("pp_activities").select("*"),
+    supabase.from("pp_deviations").select("id", { count: "exact", head: true }).eq("status", "open"),
+    supabase.from("pp_notifications").select("id,title,body,href,read,created_at").order("created_at", { ascending: false }).limit(5),
     getUsage(supabase, user!.id),
   ]);
   const byProject = new Map<string, Activity[]>();

@@ -9,9 +9,9 @@ export default async function Overview({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const supabase = await createClient();
   const [{ data: acts }, { count: openDev }, { data: analyses }] = await Promise.all([
-    supabase.from("activities").select("*").eq("project_id", id),
-    supabase.from("deviations").select("id", { count: "exact", head: true }).eq("project_id", id).eq("status", "open"),
-    supabase.from("analyses").select("summary,created_at,model").eq("project_id", id).order("created_at", { ascending: false }).limit(3),
+    supabase.from("pp_activities").select("*").eq("project_id", id),
+    supabase.from("pp_deviations").select("id", { count: "exact", head: true }).eq("project_id", id).eq("status", "open"),
+    supabase.from("pp_analyses").select("summary,created_at,model").eq("project_id", id).order("created_at", { ascending: false }).limit(3),
   ]);
   const prog = computeProgress((acts ?? []) as Activity[]);
   if (!prog.counts.total) {

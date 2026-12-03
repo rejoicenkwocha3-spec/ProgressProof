@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Notifications" };
 
 export default async function Notifications() {
   const supabase = await createClient();
-  const { data } = await supabase.from("notifications").select("id,title,body,href,read,created_at").order("created_at", { ascending: false }).limit(50);
+  const { data } = await supabase.from("pp_notifications").select("id,title,body,href,read,created_at").order("created_at", { ascending: false }).limit(50);
   const unread = (data ?? []).filter((n) => !n.read).length;
   return (
     <div className="space-y-6">

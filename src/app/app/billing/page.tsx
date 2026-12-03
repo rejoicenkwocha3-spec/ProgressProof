@@ -12,8 +12,8 @@ export default async function Billing() {
   const { data: { user } } = await supabase.auth.getUser();
   const [usage, { data: sub }, { data: reqs }] = await Promise.all([
     getUsage(supabase, user!.id),
-    supabase.from("subscriptions").select("plan,status,activated_at,payment_ref").eq("user_id", user!.id).maybeSingle(),
-    supabase.from("plan_requests").select("id,plan,status,created_at").order("created_at", { ascending: false }).limit(5),
+    supabase.from("pp_subscriptions").select("plan,status,activated_at,payment_ref").eq("user_id", user!.id).maybeSingle(),
+    supabase.from("pp_plan_requests").select("id,plan,status,created_at").order("created_at", { ascending: false }).limit(5),
   ]);
   const pending = (reqs ?? []).filter((r) => r.status === "pending");
   const lim = usage.plan.limits;
