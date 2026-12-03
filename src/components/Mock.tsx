@@ -115,7 +115,7 @@ export function Mock({ kind, className = "" }: { kind: MockKind; className?: str
             <polyline points="30,270 110,230 190,195 270,175 330,160 390,150" fill="none" stroke={INDIGO} strokeWidth="4" />
             <rect x="270" y="110" width="120" height="70" fill={LIME} opacity=".35" />
             <circle cx="270" cy="175" r="7" fill={INDIGO} /><circle cx="330" cy="160" r="7" fill="#c0392b" />
-            <text x="278" y="100" fontSize="12" fill="#292929">2 weeks ahead: 3 activities at risk</text>
+            <text x="388" y="100" textAnchor="end" fontSize="12" fill="#292929">3 activities at risk</text>
             <text x="34" y="30" fontSize="11" fill="#797979">Planned (dashed) vs forecast (solid)</text>
           </svg>
         </Frame>
