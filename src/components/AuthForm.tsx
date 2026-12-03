@@ -63,6 +63,14 @@ function Inner({ mode }: { mode: Mode }) {
         router.refresh();
       } else if (mode === "signup") {
         if (password.length < 8) { setError("Password must be at least 8 characters."); return; }
+        // Preferred path: server creates a pre-confirmed account, then we sign in (no email needed).
+        const pre = await fetch("/api/signup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password, name: String(f.get("name") ?? ""), company: String(f.get("company") ?? ""), plan: plan ?? "free" }) }).catch(() => null);
+        if (pre && pre.ok) {
+          const si = await supabase.auth.signInWithPassword({ email, password });
+          if (si.error) { setError(friendly(si.error.message)); return; }
+          router.replace(plan && plan !== "free" ? "/app/billing" : "/app"); router.refresh(); return;
+        }
+        if (pre && pre.status !== 501) { const j = await pre.json().catch(() => ({})); setError(j.error ?? "Couldn't create the account."); return; }
         const { data, error } = await supabase.auth.signUp({
           email, password,
           options: { data: { full_name: String(f.get("name") ?? "").trim(), company: String(f.get("company") ?? "").trim(), plan_interest: plan ?? "free" }, emailRedirectTo: `${siteUrl()}/auth/callback?next=/app` },
