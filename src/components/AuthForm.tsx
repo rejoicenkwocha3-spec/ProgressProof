@@ -12,6 +12,8 @@ const TITLES: Record<Mode, [string, string]> = {
   reset: ["Choose a new password", "Use at least 8 characters."],
 };
 
+const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL || location.origin).replace(/\/$/, "");
+
 function friendly(msg: string): string {
   const m = msg.toLowerCase();
   if (m.includes("invalid login")) return "That email and password don't match. Check them and try again.";
@@ -36,7 +38,7 @@ function Inner({ mode }: { mode: Mode }) {
 
   async function resend(email: string) {
     setBusy(true); setError(null);
-    const { error } = await createClient().auth.resend({ type: "signup", email, options: { emailRedirectTo: `${location.origin}/auth/callback?next=/app` } });
+    const { error } = await createClient().auth.resend({ type: "signup", email, options: { emailRedirectTo: `${siteUrl()}/auth/callback?next=/app` } });
     setBusy(false);
     error ? setError(friendly(error.message)) : setInfo("Confirmation email sent. Check your inbox (and spam).");
   }
@@ -63,14 +65,14 @@ function Inner({ mode }: { mode: Mode }) {
         if (password.length < 8) { setError("Password must be at least 8 characters."); return; }
         const { data, error } = await supabase.auth.signUp({
           email, password,
-          options: { data: { full_name: String(f.get("name") ?? "").trim(), company: String(f.get("company") ?? "").trim(), plan_interest: plan ?? "free" }, emailRedirectTo: `${location.origin}/auth/callback?next=/app` },
+          options: { data: { full_name: String(f.get("name") ?? "").trim(), company: String(f.get("company") ?? "").trim(), plan_interest: plan ?? "free" }, emailRedirectTo: `${siteUrl()}/auth/callback?next=/app` },
         });
         if (error) { setError(friendly(error.message)); return; }
         if (data.user && data.user.identities && data.user.identities.length === 0) { setError("An account with this email already exists. Try logging in, or reset your password."); return; }
         if (data.session) { router.replace(plan && plan !== "free" ? "/app/billing" : "/app"); router.refresh(); }
         else { setPendingEmail(email); setInfo("Account created. We've sent a confirmation link to " + email + ". Click it to activate your account, then log in."); }
       } else if (mode === "forgot") {
-        const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/auth/callback?next=/reset-password` });
+        const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${siteUrl()}/auth/callback?next=/reset-password` });
         if (error) { setError(friendly(error.message)); return; }
         setInfo("If an account exists for that email, a reset link is on its way.");
       } else {
