@@ -58,5 +58,5 @@ export const FOOTER_COLS: { title: string; links: { label: string; href: string 
   { title: "Use cases", links: NAV[1].sections[0].links },
   { title: "Roles & projects", links: [...NAV[1].sections[1].links, ...NAV[1].sections[2].links.slice(0, 4)] },
   { title: "Resources", links: NAV[3].sections[0].links },
-  { title: "Company", links: [...NAV[4].sections[0].links, { label: "Book a demo", href: "/demo" }, { label: "Privacy policy", href: "/privacy-policy" }, { label: "Cookie notice", href: "/cookie-notice" }] },
+  { title: "Company", links: [...NAV[4].sections[0].links, { label: "Privacy policy", href: "/privacy-policy" }, { label: "Cookie notice", href: "/cookie-notice" }] },
 ];

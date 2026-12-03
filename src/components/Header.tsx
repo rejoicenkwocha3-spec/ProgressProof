@@ -74,8 +74,8 @@ export function Header({ signedIn }: { signedIn: boolean }) {
               <Link href="/app" className="hidden sm:inline-flex btn btn-accent !py-3 !px-5 !text-base">Open app</Link>
             ) : (
               <>
-                <Link href="/login" className="hidden sm:inline px-3 py-2 hover:opacity-70">Log in</Link>
-                <Link href="/demo" className="hidden sm:inline-flex btn btn-accent !py-3 !px-5 !text-base">Get a demo</Link>
+                <Link href="/login" className="hidden sm:inline px-3 py-2 hover:opacity-70">Sign in</Link>
+                <Link href="/signup" className="hidden sm:inline-flex btn btn-accent !py-3 !px-5 !text-base">Get started</Link>
               </>
             )}
             <button aria-label={mobile ? "Close menu" : "Open menu"} aria-expanded={mobile} onClick={() => setMobile(!mobile)} className="xl:hidden grid h-11 w-11 place-items-center">
@@ -94,7 +94,7 @@ export function Header({ signedIn }: { signedIn: boolean }) {
               </details>
             ))}
             <div className="mt-8 flex flex-col gap-3">
-              {signedIn ? <Link href="/app" className="btn btn-accent justify-center">Open app</Link> : (<><Link href="/demo" className="btn btn-accent justify-center">Get a demo</Link><Link href="/login" className="btn btn-outline-dark justify-center">Log in</Link><Link href="/signup" className="btn btn-dark justify-center">Start free</Link></>)}
+              {signedIn ? <Link href="/app" className="btn btn-accent justify-center">Open app</Link> : (<><Link href="/signup" className="btn btn-accent justify-center">Get started</Link><Link href="/login" className="btn btn-outline-dark justify-center">Sign in</Link></>)}
             </div>
           </div>
         </div>

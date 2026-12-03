@@ -1,13 +1,13 @@
 import type { PageDef, Section } from "./types";
 
-const DEMO = { label: "Get a demo", href: "/demo" };
+const DEMO = { label: "Get started", href: "/signup" };
 const CTA: Section = { t: "cta" };
 const CAPTURE_INPUTS = ["360° cameras", "Drone imagery", "Laser scans", "Phone photos", "Schedule CSV", "Zones & levels", "BIM exports", "Excel & Primavera exports", "Weekly capture routines"];
 
 export const MAIN_PAGES: PageDef[] = [
   { path: "/", title: "Construction progress intelligence", description: "ProgressProof compares site captures with your schedule and design so you can see what's really built, catch delays early and prove progress.",
     sections: [
-      { t: "hero", variant: "home", tag: "SEE. PROVE. DELIVER.", title: "Progress intelligence to power your whole operation.", body: "The proof layer for construction. ProgressProof compares what is on site with what is on your schedule and design, so leaders get the facts they need to deliver on time.", ctas: [DEMO, { label: "Start free", href: "/signup", variant: "outline" }] },
+      { t: "hero", variant: "home", tag: "SEE. PROVE. DELIVER.", title: "Progress intelligence to power your whole operation.", body: "The proof layer for construction. ProgressProof compares what is on site with what is on your schedule and design, so leaders get the facts they need to deliver on time.", ctas: [DEMO] },
       { t: "strip", tag: "New", strong: "Announcing ProgressProof Enterprise.", text: "A single measurement standard across every project, from the job site to the boardroom.", href: "/product/enterprise", label: "Learn more" },
       { t: "logos", title: "Works with the way you already capture and plan", items: CAPTURE_INPUTS },
       { t: "heading", text: "Meet the construction progress platform." },
@@ -143,7 +143,7 @@ export const MAIN_PAGES: PageDef[] = [
 
   { path: "/progressproof-field", title: "ProgressProof Field", description: "Field-to-office intelligence: workforce visibility, logistics and safety in one app.",
     sections: [
-      { t: "hero", variant: "product", tag: "ProgressProof Field", crumbs: [{ label: "Home", href: "/" }, { label: "ProgressProof Field" }], title: "Field-to-office intelligence for every crew.", ctas: [{ label: "Get a demo", href: "/demo" }] },
+      { t: "hero", variant: "product", tag: "ProgressProof Field", crumbs: [{ label: "Home", href: "/" }, { label: "ProgressProof Field" }], title: "Field-to-office intelligence for every crew.", ctas: [{ label: "Get started", href: "/signup" }] },
       { t: "featuresVertical", items: [
         { kicker: "Productivity intelligence", icon: "chart", title: "See trades on site and what they're delivering", body: "Capture attendance and where crews are working without manual logs. Combine it with progress data to see how labour relates to output.", link: { label: "ProgressProof Core", href: "/product", variant: "outline" } },
         { kicker: "Improved safety", icon: "helmet", title: "Focus on running the job, not paperwork", body: "Hazard reporting lives alongside deliveries and permits, so safety becomes part of the daily workflow." },

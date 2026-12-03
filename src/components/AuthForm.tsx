@@ -119,7 +119,7 @@ function Inner({ mode }: { mode: Mode }) {
       )}
       <p className="mt-8 text-sm text-charcoal">
         {mode === "login" && <>New to ProgressProof? <Link href="/signup" className="underline">Create an account</Link></>}
-        {mode === "signup" && <>Already have an account? <Link href="/login" className="underline">Log in</Link></>}
+        {mode === "signup" && <>Already have an account? <Link href="/login" className="underline">Sign in</Link></>}
         {(mode === "forgot" || mode === "reset") && <Link href="/login" className="underline">Back to log in</Link>}
       </p>
     </div>

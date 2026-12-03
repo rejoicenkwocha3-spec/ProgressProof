@@ -226,7 +226,7 @@ export function RenderSection({ s }: { s: Section }) {
       return (
         <section className="section-dark relative overflow-hidden py-24 lg:py-32">
           <div className="absolute inset-0 opacity-40"><SiteScene seed={4} /></div><div className="absolute inset-0 bg-ink/70" />
-          <div className="container-lg relative text-center"><h2 className="h-xl mx-auto max-w-[800px]">{s.title ?? "Ready to build without blind spots?"}</h2><div className="mt-9"><CtaButton cta={s.cta ?? { label: "Get a demo", href: "/demo" }} /></div></div>
+          <div className="container-lg relative text-center"><h2 className="h-xl mx-auto max-w-[800px]">{s.title ?? "Ready to build without blind spots?"}</h2><div className="mt-9"><CtaButton cta={s.cta ?? { label: "Get started", href: "/signup" }} /></div></div>
         </section>
       );
     case "form":

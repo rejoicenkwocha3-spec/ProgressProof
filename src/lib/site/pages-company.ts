@@ -43,17 +43,6 @@ export const COMPANY_PAGES: PageDef[] = [
       { t: "hero", variant: "form", tag: "Contact us", title: "Questions? We're here to help." },
       { t: "form", kind: "contact", title: "Send us a message", body: "Tell us about your projects or ask anything about the platform. We reply within one business day." },
     ] },
-  { path: "/demo", title: "Get a demo", description: "Book a demo of ProgressProof.",
-    sections: [
-      { t: "hero", variant: "form", tag: "Get a demo", title: "Discover progress intelligence.", sub: "Book a demo today" },
-      { t: "form", kind: "demo", title: "See ProgressProof on a project like yours", body: "A 30-minute walkthrough tailored to your project type, using your questions." },
-      { t: "heading", text: "Why ProgressProof?" },
-      { t: "featuresVertical", items: [
-        { icon: "search", title: "Know what's really built", body: "A verified record of progress against your schedule." },
-        { icon: "bolt", title: "Act before it's late", body: "Forecasts that flag risk weeks ahead." },
-        { icon: "doc", title: "Prove it", body: "Dated evidence for reports, payments and disputes." } ] },
-      { t: "quote", quote: "The demo showed us in twenty minutes what our weekly report takes two days to piece together.", who: "Project director, contractor" },
-    ] },
   { path: "/case-studies", title: "Project scenarios", description: "Illustrative scenarios showing how teams use progress intelligence.",
     sections: [
       { t: "hero", variant: "about", tag: "Scenarios", title: "How teams put progress intelligence to work.", body: "Illustrative walkthroughs by project type. These are examples, not customer results." },

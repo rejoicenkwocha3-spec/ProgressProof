@@ -1,14 +1,14 @@
 import type { PageDef, Section } from "./types";
 import type { MockKind } from "@/components/Mock";
 
-const DEMO = { label: "Get a demo", href: "/demo" };
+const DEMO = { label: "Get started", href: "/signup" };
 type Block = [string, string, MockKind];
 const crumbs = (label: string) => [{ label: "Home", href: "/" }, { label: "Solutions" }, { label }];
 
 function useCase(slug: string, title: string, lead: string, blocks: Block[], related: string[]): PageDef {
   return { path: `/solutions/${slug}`, title, description: lead,
     sections: [
-      { t: "hero", variant: "solutions", crumbs: crumbs(title), title: title + ".", body: lead, ctas: [DEMO, { label: "Start free", href: "/signup", variant: "outline" }], mock: blocks[0][2] },
+      { t: "hero", variant: "solutions", crumbs: crumbs(title), title: title + ".", body: lead, ctas: [DEMO], mock: blocks[0][2] },
       ...blocks.map(([h, p, mock], i): Section => ({ t: "textMedia", level: 3, title: h, body: [p], mock, reverse: i % 2 === 1, ratio: "50-50" })),
       { t: "heading", text: "Related reading." },
       { t: "related", title: " ", items: related },
@@ -33,7 +33,7 @@ function role(slug: string, title: string, lead: string, blocks: Block[], cards:
 function project(slug: string, title: string, tagline: string, stats: [string, string][], cards: Block[], uses: [string, string][], related: string[]): PageDef {
   return { path: `/solutions/${slug}`, title: `ProgressProof for ${title.toLowerCase()}`, description: tagline,
     sections: [
-      { t: "hero", variant: "solutions", crumbs: crumbs(title), title: `ProgressProof for ${title.toLowerCase()}.`, sub: tagline, ctas: [DEMO, { label: "Start free", href: "/signup", variant: "outline" }], mock: "site" },
+      { t: "hero", variant: "solutions", crumbs: crumbs(title), title: `ProgressProof for ${title.toLowerCase()}.`, sub: tagline, ctas: [DEMO], mock: "site" },
       { t: "logos", title: "Built around what these projects need", items: uses.map(([t]) => t).concat(["Weekly capture", "Forecasting", "Documentation"]) },
       { t: "stats", dark: true, title: "What to measure on every job.", items: stats.map(([value, label]) => ({ value, label })), note: "Reference metrics for the project type, not customer results." },
       { t: "heading", level: 3, text: "Intelligence to address every challenge." },
