@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #e5f100;
+  --color-accent-dark: #e5e500;
+  --color-accent-soft: #f6fb92;
+  --color-ink: #292929;
+  --color-charcoal: #444444;
+  --color-paper: #f7f7f7;
+  --color-line: #cecece;
+  --color-mist: #dedede;
+  --color-grey: #979797;
+  --color-indigo: #6b57ff;
+  --color-indigo-soft: #aa9ff5;
+  --font-display: var(--font-display), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-body), "Helvetica Neue", Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: 18px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.03em; }
+
+.container-lg { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 24px; }
+@media (min-width: 1024px) { .container-lg { padding-inline: 40px; } }
+
+/* type scale (matches reference hierarchy) */
+.h-hero { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 0.98; letter-spacing: -0.04em; }
+.h-xl { font-size: clamp(2.25rem, 4.6vw, 3.75rem); line-height: 1; letter-spacing: -0.035em; }
+.h-lg { font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.04; }
+.h-md { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.1; }
+.h-sm { font-size: 1.375rem; line-height: 1.15; letter-spacing: -0.02em; }
+
+/* eyebrow tag: outlined small caps box, as in the reference */
+.tag { display: inline-block; border: 1px solid currentColor; padding: 6px 12px; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1; }
+.tag-indigo { color: var(--color-indigo); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 6px; padding: 16px 28px; font-size: 1.05rem; line-height: 1; transition: background-color .2s, color .2s, transform .2s; cursor: pointer; border: 1px solid transparent; }
+.btn-accent { background: var(--color-accent); color: var(--color-ink); }
+.btn-accent:hover { background: var(--color-accent-dark); }
+.btn-dark { background: var(--color-ink); color: var(--color-paper); }
+.btn-dark:hover { background: var(--color-charcoal); }
+.btn-outline-light { border-color: rgba(255,255,255,.7); color: #fff; }
+.btn-outline-light:hover { background: #fff; color: var(--color-ink); }
+.btn-outline-dark { border-color: var(--color-ink); color: var(--color-ink); }
+.btn-outline-dark:hover { background: var(--color-ink); color: var(--color-paper); }
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--color-indigo); outline-offset: 3px; }
+
+.section-dark { background: var(--color-ink); color: var(--color-paper); }
+.dot-grid { background-image: radial-gradient(rgba(255,255,255,.22) 1.2px, transparent 1.4px); background-size: 82px 82px; }
+
+/* marquee for logo strip */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+
+/* scan sweep used in hero + mockups */
+@keyframes sweep { 0% { transform: translateX(-30%); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateX(130%); opacity: 0; } }
+@keyframes pulseplus { 0%,100% { transform: scale(1); opacity: .9 } 50% { transform: scale(1.18); opacity: 1 } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.reveal { animation: rise .7s cubic-bezier(.4,0,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) { .marquee, .reveal, [data-anim] { animation: none !important; } html { scroll-behavior: auto; } }
+
+/* form fields */
+.field { width: 100%; border: 1px solid var(--color-line); background: #fff; border-radius: 6px; padding: 14px 16px; font-size: 1rem; color: var(--color-ink); }
+.field:focus { border-color: var(--color-ink); }
+.dark .field, .field-dark { background: #1f1f1f; border-color: #555; color: #fff; }
+.label { display: block; font-size: .85rem; margin-bottom: 6px; color: var(--color-charcoal); }
